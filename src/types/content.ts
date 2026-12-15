@@ -7,3 +7,101 @@ export const LANGUAGES: readonly Language[] = ['pt', 'en']
  * missing translation is a compile-time error, not a blank spot on the page.
  */
 export type Localized<T> = Record<Language, T>
+
+// ---------------------------------------------------------------------------
+// Content shapes. The data lives in src/content/*.ts; components only render it.
+// ---------------------------------------------------------------------------
+
+export interface Profile {
+  name: string
+  title: string
+  location: Localized<string>
+  hero: {
+    summary: Localized<string>
+  }
+  /** One entry per paragraph. */
+  about: Localized<string[]>
+  contact: {
+    pitch: Localized<string>
+  }
+  links: {
+    github: string
+    linkedin: string
+    /** Optional: remove it to hide the address from the site. */
+    email?: string
+  }
+}
+
+export interface StackGroup {
+  id: string
+  title: Localized<string>
+  items: readonly string[]
+}
+
+export interface ProjectLink {
+  /** Short name of the repository, e.g. "API" or "Frontend". */
+  label: string
+  url: string
+}
+
+export interface ProjectFacet {
+  label: string
+  text: string
+}
+
+export interface ProjectImage {
+  /** Path inside public/ or an imported asset URL. */
+  src: string
+  alt: Localized<string>
+}
+
+export interface Project {
+  id: string
+  name: string
+  /** Featured projects get the large editorial treatment. */
+  featured: boolean
+  status?: Localized<string>
+  summary: Localized<string>
+  tech: readonly string[]
+  facets: Localized<ProjectFacet[]>
+  repositories: readonly ProjectLink[]
+  /** Live demo, when one is published. */
+  demo?: string
+  /** Screenshot; the UI shows a neutral frame while it is missing. */
+  image?: ProjectImage
+}
+
+/** 'YYYY-MM' or 'YYYY'. A null end means the period is still going. */
+export interface Period {
+  start: string
+  end: string | null
+}
+
+export interface ExperienceEntry {
+  id: string
+  organization: string
+  role: Localized<string>
+  period: Period
+  highlights: Localized<string[]>
+}
+
+export interface EducationEntry {
+  id: string
+  institution: Localized<string>
+  degree: Localized<string>
+  period: Period
+  /** For a degree in progress, the period's end is the expected conclusion. */
+  inProgress: boolean
+}
+
+export interface Certification {
+  id: string
+  name: Localized<string>
+  description?: Localized<string>
+}
+
+export interface SpokenLanguage {
+  id: string
+  name: Localized<string>
+  level: Localized<string>
+}
