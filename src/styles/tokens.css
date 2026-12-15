@@ -1,0 +1,36 @@
+/*
+ * Design tokens (colors) for both themes.
+ * Dark is the base; the light theme overrides it through [data-theme='light'].
+ * Every token must exist in both blocks: src/theme/tokens.test.ts enforces
+ * that, and also checks the WCAG contrast of the pairs used by the UI.
+ *
+ * Accent: petrol blue. It is lighter on dark and darker on light so each theme
+ * keeps its own contrast instead of just inverting the other one.
+ * --line is decorative (dividers) and intentionally low contrast; anything
+ * that must be perceivable as a UI boundary uses --line-strong (>= 3:1).
+ */
+:root {
+  color-scheme: dark;
+
+  --bg: #0f1317;
+  --surface: #161b21;
+  --line: #2a323b;
+  --line-strong: #66717d;
+  --fg: #e4e7ea;
+  --muted: #97a1ab;
+  --accent: #4db0bc;
+  --on-accent: #0a0e11;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: #f1f3f4;
+  --surface: #e7ebed;
+  --line: #c9d0d6;
+  --line-strong: #6c7782;
+  --fg: #13181d;
+  --muted: #47515b;
+  --accent: #0e6572;
+  --on-accent: #ffffff;
+}

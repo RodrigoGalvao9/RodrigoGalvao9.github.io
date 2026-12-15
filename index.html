@@ -3,7 +3,30 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
     <title>Rodrigo Galvão</title>
+    <!--
+      Sets the theme before the first paint to avoid a flash of the wrong theme.
+      Keep in sync with src/theme/theme.ts (same storage key and fallback);
+      src/theme/inlineScript.test.ts runs this exact script to enforce it.
+    -->
+    <script>
+      (function () {
+        var theme
+        try {
+          var stored = localStorage.getItem('theme')
+          if (stored === 'light' || stored === 'dark') theme = stored
+        } catch (e) {}
+        if (!theme) {
+          theme =
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: light)').matches
+              ? 'light'
+              : 'dark'
+        }
+        document.documentElement.dataset.theme = theme
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>
