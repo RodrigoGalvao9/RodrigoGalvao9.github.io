@@ -51,6 +51,20 @@
 @layer base {
   html {
     background-color: var(--bg);
+    /* Keeps anchored sections clear of the sticky top bar (not used on lg+). */
+    scroll-padding-top: 5rem;
+  }
+
+  @media (min-width: 64rem) {
+    html {
+      scroll-padding-top: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   body {
