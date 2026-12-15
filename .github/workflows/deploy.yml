@@ -10,7 +10,7 @@ on:
 permissions:
   contents: read
 
-# Um deploy por vez; um deploy em andamento nunca é cancelado no meio.
+# One deploy at a time; a running deploy is never cancelled midway.
 concurrency:
   group: pages
   cancel-in-progress: false
@@ -42,7 +42,7 @@ jobs:
       - name: Build
         run: npm run build
 
-      # Pull requests só validam o build; apenas a main publica.
+      # Pull requests only validate the build; only main publishes.
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5

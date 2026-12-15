@@ -2,8 +2,8 @@ import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
-// Repositório de usuário (RodrigoGalvao9.github.io): o site é servido na raiz,
-// então `base` permanece '/'.
+// User site repository (RodrigoGalvao9.github.io): the site is served from the
+// root, so `base` stays '/'.
 export default defineConfig({
   base: '/',
   plugins: [react(), tailwindcss()],

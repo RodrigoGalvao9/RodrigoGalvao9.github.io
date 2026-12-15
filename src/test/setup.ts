@@ -6,8 +6,8 @@ afterEach(() => {
   cleanup()
 })
 
-// jsdom não implementa matchMedia; os hooks de tema e de movimento reduzido
-// dependem dele nas próximas issues.
+// jsdom does not implement matchMedia; the theme and reduced-motion hooks
+// depend on it.
 Object.defineProperty(window, 'matchMedia', {
   writable: true,
   value: vi.fn().mockImplementation((query: string) => ({
