@@ -1,1 +1,94 @@
 @import "tailwindcss";
+@import "./styles/tokens.css";
+
+/* Map the runtime CSS variables to Tailwind utilities (bg-bg, text-muted...). */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+
+  --font-sans: "Familjen Grotesk", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --font-serif: "Literata Variable", ui-serif, Georgia, "Times New Roman",
+    serif;
+}
+
+/*
+ * Type scale. Fluid sizes only where the text is large enough to need it.
+ * Serif reading text gets a taller line height than the sans body.
+ */
+@theme {
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.45;
+
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+
+  --text-reading: 1.125rem;
+  --text-reading--line-height: 1.75;
+
+  --text-lead: 1.25rem;
+  --text-lead--line-height: 1.5;
+
+  --text-heading-3: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --text-heading-3--line-height: 1.3;
+  --text-heading-3--letter-spacing: -0.01em;
+
+  --text-heading-2: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+  --text-heading-2--line-height: 1.15;
+  --text-heading-2--letter-spacing: -0.02em;
+
+  --text-display: clamp(3rem, 1.5rem + 7vw, 7rem);
+  --text-display--line-height: 0.95;
+  --text-display--letter-spacing: -0.03em;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--on-accent);
+  }
+}
+
+/*
+ * Smooth color change when the theme is toggled. The class is only present for
+ * a few hundred milliseconds (see src/theme/theme.ts), so regular hover and
+ * focus transitions are never overridden for long.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  html.theme-transition,
+  html.theme-transition *,
+  html.theme-transition *::before,
+  html.theme-transition *::after {
+    transition:
+      background-color 250ms ease,
+      color 250ms ease,
+      border-color 250ms ease,
+      fill 250ms ease,
+      stroke 250ms ease !important;
+  }
+}
