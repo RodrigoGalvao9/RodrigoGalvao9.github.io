@@ -1,22 +1,20 @@
-import { act, render, screen } from '@testing-library/react'
+import { act, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { ThemeToggle } from '../components/ui/ThemeToggle'
+import { mockBrowserLanguages } from '../test/browserLanguages'
 import { mockSystemTheme } from '../test/matchMedia'
-import { ThemeProvider } from './ThemeProvider'
+import { renderWithProviders } from '../test/renderWithProviders'
 import { THEME_STORAGE_KEY } from './theme'
 
 function renderToggle() {
-  return render(
-    <ThemeProvider>
-      <ThemeToggle />
-    </ThemeProvider>,
-  )
+  return renderWithProviders(<ThemeToggle />)
 }
 
 const root = document.documentElement
 
 beforeEach(() => {
+  mockBrowserLanguages(['en-US'])
   window.localStorage.clear()
   root.removeAttribute('data-theme')
   root.className = ''

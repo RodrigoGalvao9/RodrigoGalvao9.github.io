@@ -1,11 +1,16 @@
+import { LanguageToggle } from './components/ui/LanguageToggle'
 import { ThemeToggle } from './components/ui/ThemeToggle'
+import { useLang } from './i18n/useLang'
 
 // Temporary page that exercises the design tokens. It is replaced by the real
 // layout and sections in the next issues.
 export default function App() {
+  const { ui } = useLang()
+
   return (
     <div className="mx-auto flex min-h-screen max-w-3xl flex-col gap-12 px-6 py-10 md:px-12">
-      <header className="flex justify-end">
+      <header className="flex items-center justify-end gap-3">
+        <LanguageToggle />
         <ThemeToggle />
       </header>
 
@@ -29,7 +34,7 @@ export default function App() {
             type="button"
             className="rounded-md bg-accent px-5 py-3 font-medium text-on-accent"
           >
-            Primary action
+            {ui.cta.viewProjects}
           </button>
           <button
             type="button"
