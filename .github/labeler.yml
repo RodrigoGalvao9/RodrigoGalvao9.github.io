@@ -1,0 +1,54 @@
+# Path-based labels applied automatically to pull requests by
+# .github/workflows/labeler.yml. Labels that depend on intent rather than on
+# files (accessibility, performance, architecture) are added by hand.
+
+setup:
+  - changed-files:
+      - any-glob-to-any-file:
+          - package.json
+          - package-lock.json
+          - vite.config.ts
+          - tsconfig.json
+          - eslint.config.js
+          - .nvmrc
+          - .gitignore
+
+devops:
+  - changed-files:
+      - any-glob-to-any-file: '.github/**'
+
+frontend:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'src/**/*.{ts,tsx,css}'
+          - index.html
+
+design:
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/styles/**
+          - src/index.css
+
+content:
+  - changed-files:
+      - any-glob-to-any-file: 'src/content/**'
+
+i18n:
+  - changed-files:
+      - any-glob-to-any-file: 'src/i18n/**'
+
+tests:
+  - changed-files:
+      - any-glob-to-any-file:
+          - '**/*.test.{ts,tsx}'
+          - src/test/**
+
+seo:
+  - changed-files:
+      - any-glob-to-any-file: 'public/**'
+
+documentation:
+  - changed-files:
+      - any-glob-to-any-file:
+          - '**/*.md'
+          - docs/**
