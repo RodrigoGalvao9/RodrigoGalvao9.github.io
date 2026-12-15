@@ -22,6 +22,12 @@ export interface UiStrings {
   languageToggle: {
     label: string
   }
+  reconciliation: {
+    ariaLabel: string
+    recorded: string
+    received: string
+    difference: string
+  }
 }
 
 export const ui: Localized<UiStrings> = {
@@ -47,6 +53,13 @@ export const ui: Localized<UiStrings> = {
     languageToggle: {
       label: 'Language',
     },
+    reconciliation: {
+      ariaLabel:
+        'Illustration: two columns of entries being matched one by one until the difference reaches zero',
+      recorded: 'Recorded',
+      received: 'Received',
+      difference: 'Difference',
+    },
   },
   pt: {
     skipToContent: 'Pular para o conteúdo',
@@ -69,6 +82,13 @@ export const ui: Localized<UiStrings> = {
     },
     languageToggle: {
       label: 'Idioma',
+    },
+    reconciliation: {
+      ariaLabel:
+        'Ilustração: duas colunas de lançamentos sendo conciliadas uma a uma até a diferença chegar a zero',
+      recorded: 'Registrado',
+      received: 'Recebido',
+      difference: 'Diferença',
     },
   },
 }
