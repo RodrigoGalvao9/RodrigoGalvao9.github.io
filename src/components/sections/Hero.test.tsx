@@ -14,7 +14,7 @@ describe('Hero', () => {
   it('presents the name as the page heading, with the title and summary', () => {
     renderWithProviders(<Hero />)
     expect(screen.getByRole('heading', { level: 1, name: profile.name })).toBeInTheDocument()
-    expect(screen.getByText(profile.title)).toBeInTheDocument()
+    expect(screen.getByText(profile.title.en)).toBeInTheDocument()
     expect(screen.getByText(profile.hero.summary.en)).toBeInTheDocument()
   })
 
@@ -23,6 +23,13 @@ describe('Hero', () => {
     expect(screen.getByText(profile.hero.tagline.en)).toBeInTheDocument()
     expect(screen.getByText(profile.hero.quote.en)).toBeInTheDocument()
     expect(screen.getByRole('img', { name: /pixel-art world/i })).toBeInTheDocument()
+  })
+
+  it('shows the title in the site language', () => {
+    mockBrowserLanguages(['pt-BR'])
+    renderWithProviders(<Hero />)
+    expect(screen.getByText(profile.title.pt)).toBeInTheDocument()
+    expect(screen.queryByText(profile.title.en)).not.toBeInTheDocument()
   })
 
   it('links to the projects, GitHub, LinkedIn and the contact section', () => {
