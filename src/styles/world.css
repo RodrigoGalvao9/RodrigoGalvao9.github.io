@@ -1,0 +1,130 @@
+/*
+ * Colors of the illustrated hero world, per theme: a night scene in the dark
+ * theme and the same place by day in the light one. The scene is painted from
+ * src/components/world/scene.ts; every fill used there has a --w-<name> value
+ * in both blocks and a .w-<name> class below (src/theme/world.test.ts checks).
+ *
+ * Night uses the brand palette: Noite #11141B, Neblina #252B39, Papel #D6C8AA,
+ * Musgo #82958B and Brasa #B77B69, plus darker and lighter steps of them.
+ */
+:root {
+  --w-sky-1: #0a0d13;
+  --w-sky-2: #0e1118;
+  --w-sky-3: #11141b;
+  --w-sky-4: #161b25;
+  --w-sky-5: #1e2431;
+  --w-star: #d6c8aa;
+  --w-orb: #d6c8aa;
+  --w-orb-shade: #a89c82;
+  --w-far: #252b39;
+  --w-mid: #1b212d;
+  --w-ground: #26302f;
+  --w-grass: #4d5f55;
+  --w-path: #3a4943;
+  --w-foliage: #3a4d43;
+  --w-foliage-dark: #27352e;
+  --w-wall: #3a4256;
+  --w-wall-shade: #2c3345;
+  --w-roof: #7a5248;
+  --w-roof-shade: #5b3d37;
+  --w-wood: #53392f;
+  --w-wood-dark: #3a2922;
+  --w-stone: #4b5163;
+  --w-window: #e7d9b5;
+  --w-ember: #b77b69;
+  --w-flame: #e0a584;
+  --w-hot: #f3dfc0;
+  --w-ink: #090b10;
+  --w-planet: #7c8f85;
+  --w-planet-shade: #55645d;
+  --w-ring: #b3a78c;
+  --w-fruit: #d08a73;
+  --w-board: #2f4a3f;
+  --w-trace: #d6c8aa;
+  --w-glow: #b77b69;
+  --w-smoke: #8b93a6;
+  --w-stars-opacity: 1;
+  --w-glow-opacity: 0.07;
+  --w-smoke-opacity: 0.22;
+}
+
+:root[data-theme='light'] {
+  --w-sky-1: #aec3c6;
+  --w-sky-2: #bdcfcc;
+  --w-sky-3: #cdd9cf;
+  --w-sky-4: #dce1d0;
+  --w-sky-5: #e9e4cc;
+  --w-star: #e9e4cc;
+  --w-orb: #e8ad94;
+  --w-orb-shade: #d98f76;
+  --w-far: #a5b8ae;
+  --w-mid: #92a99c;
+  --w-ground: #7f9488;
+  --w-grass: #a2b5a6;
+  --w-path: #bcae8a;
+  --w-foliage: #6e8a78;
+  --w-foliage-dark: #557163;
+  --w-wall: #cbbb97;
+  --w-wall-shade: #b5a47d;
+  --w-roof: #a5624f;
+  --w-roof-shade: #874c3d;
+  --w-wood: #8a6a52;
+  --w-wood-dark: #6f523e;
+  --w-stone: #9c9a8c;
+  --w-window: #f5e9c3;
+  --w-ember: #b77b69;
+  --w-flame: #d99a6c;
+  --w-hot: #f2d9a6;
+  --w-ink: #2a2e38;
+  --w-planet: #b9a47e;
+  --w-planet-shade: #9c875f;
+  --w-ring: #d9cba8;
+  --w-fruit: #b77b69;
+  --w-board: #5c7a6a;
+  --w-trace: #e3d6b5;
+  --w-glow: #b77b69;
+  --w-smoke: #ffffff;
+  --w-stars-opacity: 0;
+  --w-glow-opacity: 0;
+  --w-smoke-opacity: 0.5;
+}
+
+.w-sky-1 { fill: var(--w-sky-1); }
+.w-sky-2 { fill: var(--w-sky-2); }
+.w-sky-3 { fill: var(--w-sky-3); }
+.w-sky-4 { fill: var(--w-sky-4); }
+.w-sky-5 { fill: var(--w-sky-5); }
+.w-star { fill: var(--w-star); }
+.w-orb { fill: var(--w-orb); }
+.w-orb-shade { fill: var(--w-orb-shade); }
+.w-far { fill: var(--w-far); }
+.w-mid { fill: var(--w-mid); }
+.w-ground { fill: var(--w-ground); }
+.w-grass { fill: var(--w-grass); }
+.w-path { fill: var(--w-path); }
+.w-foliage { fill: var(--w-foliage); }
+.w-foliage-dark { fill: var(--w-foliage-dark); }
+.w-wall { fill: var(--w-wall); }
+.w-wall-shade { fill: var(--w-wall-shade); }
+.w-roof { fill: var(--w-roof); }
+.w-roof-shade { fill: var(--w-roof-shade); }
+.w-wood { fill: var(--w-wood); }
+.w-wood-dark { fill: var(--w-wood-dark); }
+.w-stone { fill: var(--w-stone); }
+.w-window { fill: var(--w-window); }
+.w-ember { fill: var(--w-ember); }
+.w-flame { fill: var(--w-flame); }
+.w-hot { fill: var(--w-hot); }
+.w-ink { fill: var(--w-ink); }
+.w-planet { fill: var(--w-planet); }
+.w-planet-shade { fill: var(--w-planet-shade); }
+.w-ring { fill: var(--w-ring); }
+.w-fruit { fill: var(--w-fruit); }
+.w-board { fill: var(--w-board); }
+.w-trace { fill: var(--w-trace); }
+.w-glow { fill: var(--w-glow); }
+.w-smoke { fill: var(--w-smoke); }
+
+.w-layer-stars { opacity: var(--w-stars-opacity); }
+.w-layer-glow { opacity: var(--w-glow-opacity); }
+.w-layer-smoke { opacity: var(--w-smoke-opacity); }

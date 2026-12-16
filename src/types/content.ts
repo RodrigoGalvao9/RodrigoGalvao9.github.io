@@ -17,6 +17,9 @@ export interface Profile {
   title: string
   location: Localized<string>
   hero: {
+    tagline: Localized<string>
+    /** A line of the author's own, shown under the illustrated world. */
+    quote: Localized<string>
     summary: Localized<string>
   }
   /** One entry per paragraph. */
@@ -104,4 +107,19 @@ export interface SpokenLanguage {
   id: string
   name: Localized<string>
   level: Localized<string>
+}
+
+export type WorldRegionId = 'library' | 'planet' | 'workshop' | 'campfire'
+
+export interface WorldRegion {
+  id: WorldRegionId
+  label: Localized<string>
+  /** Where the label sits, in percent of the scene box. */
+  labelAt: { x: number; y: number }
+}
+
+export interface World {
+  /** Describes the whole illustration for assistive technology. */
+  description: Localized<string>
+  regions: readonly WorldRegion[]
 }

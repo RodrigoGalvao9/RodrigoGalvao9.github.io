@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { LANGUAGES } from '../types/content'
 import { certifications, education, experience, spokenLanguages } from './experience'
 import { profile } from './profile'
+import { world } from './world'
 import { projects } from './projects'
 import { stack } from './stack'
 
@@ -54,7 +55,7 @@ function findMismatchedLists(value: Json, path = ''): string[] {
   )
 }
 
-const content = { profile, stack, projects, experience, education, certifications, spokenLanguages }
+const content = { profile, world, stack, projects, experience, education, certifications, spokenLanguages }
 
 function isValidUrl(url: string): boolean {
   try {

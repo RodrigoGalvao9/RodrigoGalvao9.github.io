@@ -8,6 +8,14 @@ export const profile: Profile = {
     pt: 'Olinda, PE, Brasil',
   },
   hero: {
+    tagline: {
+      en: "I'm always discovering something.",
+      pt: 'Estou sempre descobrindo alguma coisa.',
+    },
+    quote: {
+      en: "Between books, games, code and ideas I'm not quite sure where they'll lead.",
+      pt: 'Entre livros, jogos, códigos e ideias que ainda não sei muito bem onde vão dar.',
+    },
     summary: {
       en: 'Back-end developer working with C# and .NET on financial integrations. I also build AI applications with agents, MCP and RAG.',
       pt: 'Desenvolvedor back-end com C# e .NET em integrações financeiras. Também construo aplicações de IA com agentes, MCP e RAG.',
