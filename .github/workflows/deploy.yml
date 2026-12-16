@@ -1,9 +1,9 @@
+# Publishes main. Pull requests are validated by ci.yml instead, so they never
+# wait behind (or get blocked by) a deploy.
 name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [main]
-  pull_request:
     branches: [main]
   workflow_dispatch:
 
@@ -42,16 +42,13 @@ jobs:
       - name: Build
         run: npm run build
 
-      # Pull requests only validate the build; only main publishes.
       - name: Upload Pages artifact
-        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5
         with:
           path: dist
 
   deploy:
     name: Deploy
-    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     permissions:
