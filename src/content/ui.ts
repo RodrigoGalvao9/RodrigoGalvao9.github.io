@@ -25,6 +25,13 @@ export interface UiStrings {
   world: {
     hint: string
   }
+  projects: {
+    screenshotSoon: string
+    technologies: string
+    links: string
+    others: string
+    demo: string
+  }
 }
 
 export const ui: Localized<UiStrings> = {
@@ -53,6 +60,13 @@ export const ui: Localized<UiStrings> = {
     world: {
       hint: 'Pick a place in the scene to learn more about it.',
     },
+    projects: {
+      screenshotSoon: 'Screenshot coming soon',
+      technologies: 'Technologies',
+      links: 'Links',
+      others: 'Other projects',
+      demo: 'Live demo',
+    },
   },
   pt: {
     skipToContent: 'Pular para o conteúdo',
@@ -78,6 +92,13 @@ export const ui: Localized<UiStrings> = {
     },
     world: {
       hint: 'Escolha um lugar da cena para saber mais.',
+    },
+    projects: {
+      screenshotSoon: 'Screenshot em breve',
+      technologies: 'Tecnologias',
+      links: 'Links',
+      others: 'Outros projetos',
+      demo: 'Demonstração',
     },
   },
 }
