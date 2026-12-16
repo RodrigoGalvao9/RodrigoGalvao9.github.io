@@ -2,7 +2,7 @@ import { useLang } from '../../i18n/useLang'
 import type { Project } from '../../types/content'
 
 const linkClass =
-  'inline-flex min-h-11 items-center underline decoration-line-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent'
+  'inline-flex min-h-11 min-w-11 items-center underline decoration-line-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent'
 
 export function ProjectLinks({ project }: { project: Project }) {
   const { ui } = useLang()
