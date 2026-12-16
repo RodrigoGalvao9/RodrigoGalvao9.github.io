@@ -1,5 +1,6 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { world } from '../../content/world'
+import { useParallax } from '../../hooks/useParallax'
 import { useLang } from '../../i18n/useLang'
 import type { WorldRegionId } from '../../types/content'
 import { buildScene } from './scene'
@@ -11,6 +12,8 @@ const layers = buildScene()
 export function WorldScene() {
   const { t, ui } = useLang()
   const [selected, setSelected] = useState<WorldRegionId | null>(null)
+  const stage = useRef<HTMLDivElement>(null)
+  useParallax(stage)
   const current = world.regions.find((region) => region.id === selected)
 
   return (
@@ -19,7 +22,7 @@ export function WorldScene() {
         if (event.key === 'Escape') setSelected(null)
       }}
     >
-      <div className="relative aspect-[2/1] w-full overflow-hidden rounded-lg border border-line-strong">
+      <div ref={stage} className="relative aspect-[2/1] w-full overflow-hidden rounded-lg border border-line-strong">
         <svg
           viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
           role="img"
