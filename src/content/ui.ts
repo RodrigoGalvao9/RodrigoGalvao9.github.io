@@ -25,6 +25,20 @@ export interface UiStrings {
   world: {
     hint: string
   }
+  experience: {
+    work: string
+    education: string
+    present: string
+    inProgress: string
+    certifications: string
+    languages: string
+  }
+  contact: {
+    email: string
+    github: string
+    linkedin: string
+    links: string
+  }
   projects: {
     screenshotSoon: string
     technologies: string
@@ -60,6 +74,20 @@ export const ui: Localized<UiStrings> = {
     world: {
       hint: 'Pick a place in the scene to learn more about it.',
     },
+    experience: {
+      work: 'Work',
+      education: 'Education',
+      present: 'present',
+      inProgress: 'in progress',
+      certifications: 'Certifications',
+      languages: 'Languages',
+    },
+    contact: {
+      email: 'Email',
+      github: 'GitHub',
+      linkedin: 'LinkedIn',
+      links: 'Contact links',
+    },
     projects: {
       screenshotSoon: 'Screenshot coming soon',
       technologies: 'Technologies',
@@ -92,6 +120,20 @@ export const ui: Localized<UiStrings> = {
     },
     world: {
       hint: 'Escolha um lugar da cena para saber mais.',
+    },
+    experience: {
+      work: 'Trabalho',
+      education: 'Formação',
+      present: 'atual',
+      inProgress: 'em andamento',
+      certifications: 'Certificações',
+      languages: 'Idiomas',
+    },
+    contact: {
+      email: 'E-mail',
+      github: 'GitHub',
+      linkedin: 'LinkedIn',
+      links: 'Links de contato',
     },
     projects: {
       screenshotSoon: 'Screenshot em breve',

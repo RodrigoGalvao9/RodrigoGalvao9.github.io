@@ -38,8 +38,8 @@ export const profile: Profile = {
   },
   contact: {
     pitch: {
-      en: 'If you want to talk about back-end, AI engineering or a project, reach out.',
-      pt: 'Se quiser conversar sobre back-end, engenharia de IA ou algum projeto, é só chamar.',
+      en: 'If you want to talk about full-stack development, AI engineering or a project, reach out.',
+      pt: 'Se quiser conversar sobre desenvolvimento full-stack, engenharia de IA ou algum projeto, é só chamar.',
     },
   },
   links: {
