@@ -128,3 +128,42 @@
 .w-layer-stars { opacity: var(--w-stars-opacity); }
 .w-layer-glow { opacity: var(--w-glow-opacity); }
 .w-layer-smoke { opacity: var(--w-smoke-opacity); }
+
+/* Life. Everything below only runs when motion is welcome. */
+@media (prefers-reduced-motion: no-preference) {
+  .w-layer-stars {
+    transform: translate(calc(var(--px, 0) * 1px), calc(var(--py, 0) * 1px));
+  }
+
+  .w-layer-flame {
+    animation: w-flicker 0.9s steps(1, end) infinite;
+  }
+
+  .w-layer-glow {
+    animation: w-glow 2.7s steps(1, end) infinite;
+  }
+
+  .w-layer-smoke {
+    animation: w-drift 3.2s steps(1, end) infinite;
+  }
+}
+
+@keyframes w-flicker {
+  0%   { transform: translate(0, 0); }
+  30%  { transform: translate(0, -1px); }
+  55%  { transform: translate(0, 0); }
+  80%  { transform: translate(1px, -1px); }
+}
+
+@keyframes w-glow {
+  0%   { opacity: var(--w-glow-opacity); }
+  35%  { opacity: calc(var(--w-glow-opacity) * 0.7); }
+  70%  { opacity: calc(var(--w-glow-opacity) * 1.2); }
+}
+
+@keyframes w-drift {
+  0%   { transform: translate(0, 0); }
+  25%  { transform: translate(1px, -1px); }
+  50%  { transform: translate(1px, -2px); }
+  75%  { transform: translate(0, -1px); }
+}
