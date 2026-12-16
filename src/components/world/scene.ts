@@ -195,7 +195,15 @@ function paintFlame(c: Canvas): void {
 }
 
 function paintGlow(c: Canvas): void {
-  c.disc(95, 67, 16, 'glow')
+  // Three dithered rings instead of one flat disc, so the light fades out.
+  c.disc(95, 67, 16, (dx, dy) => {
+    const d = dx * dx + dy * dy
+    if (d <= 49) return 'glow'
+    const x = 95 + dx
+    const y = 67 + dy
+    if (d <= 144) return (x + y) % 2 === 0 ? 'glow' : null
+    return x % 2 === 0 && y % 2 === 0 ? 'glow' : null
+  })
 }
 
 function paintSmoke(c: Canvas): void {
