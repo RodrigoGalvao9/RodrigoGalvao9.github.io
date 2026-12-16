@@ -22,6 +22,9 @@ export interface UiStrings {
   languageToggle: {
     label: string
   }
+  world: {
+    hint: string
+  }
 }
 
 export const ui: Localized<UiStrings> = {
@@ -47,6 +50,9 @@ export const ui: Localized<UiStrings> = {
     languageToggle: {
       label: 'Language',
     },
+    world: {
+      hint: 'Pick a place in the scene to learn more about it.',
+    },
   },
   pt: {
     skipToContent: 'Pular para o conteúdo',
@@ -69,6 +75,9 @@ export const ui: Localized<UiStrings> = {
     },
     languageToggle: {
       label: 'Idioma',
+    },
+    world: {
+      hint: 'Escolha um lugar da cena para saber mais.',
     },
   },
 }
