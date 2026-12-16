@@ -33,10 +33,10 @@ export function SiteHeader() {
       className="sticky top-0 z-40 border-b border-line bg-bg lg:fixed lg:inset-y-0 lg:left-0 lg:flex lg:w-64 lg:flex-col lg:border-b-0 lg:border-r lg:px-8 lg:py-10"
     >
       <div className="flex items-center justify-between px-6 py-3 md:px-12 lg:block lg:p-0">
-        <a href="#top" className="font-semibold lg:text-heading-3">
+        <a href="#top" className="font-display text-heading-3 font-semibold">
           {profile.name}
         </a>
-        <p className="mt-1 hidden text-caption text-muted lg:block">{profile.title}</p>
+        <p className="mt-1 hidden text-balance text-caption text-muted lg:block">{profile.title}</p>
 
         <button
           ref={menuButton}

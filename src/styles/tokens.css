@@ -1,36 +1,40 @@
 /*
  * Design tokens (colors) for both themes.
- * Dark is the base; the light theme overrides it through [data-theme='light'].
- * Every token must exist in both blocks: src/theme/tokens.test.ts enforces
- * that, and also checks the WCAG contrast of the pairs used by the UI.
+ * Dark is the base ("night"); the light theme ("day") overrides it through
+ * [data-theme='light']. Every token must exist in both blocks:
+ * src/theme/tokens.test.ts enforces that, and also checks the WCAG contrast of
+ * the pairs used by the UI.
  *
- * Accent: petrol blue. It is lighter on dark and darker on light so each theme
- * keeps its own contrast instead of just inverting the other one.
- * --line is decorative (dividers) and intentionally low contrast; anything
- * that must be perceivable as a UI boundary uses --line-strong (>= 3:1).
+ * The palette comes from the hero's world: Noite #11141B, Neblina #252B39,
+ * Papel #D6C8AA, Musgo #82958B, Brasa #B77B69. The UI tokens below are those
+ * colors adjusted just enough to pass AA as text: Musgo and Brasa are lighter in
+ * the dark theme (they sit on Neblina too) and darker in the light theme, where
+ * Papel becomes a lighter parchment so the same hues keep their contrast.
+ * --line is decorative (dividers) and intentionally low contrast; anything that
+ * must be perceivable as a UI boundary uses --line-strong (>= 3:1).
  */
 :root {
   color-scheme: dark;
 
-  --bg: #0f1317;
-  --surface: #161b21;
-  --line: #2a323b;
-  --line-strong: #66717d;
-  --fg: #e4e7ea;
-  --muted: #97a1ab;
-  --accent: #4db0bc;
-  --on-accent: #0a0e11;
+  --bg: #11141b;
+  --surface: #252b39;
+  --line: #2f3647;
+  --line-strong: #7f8ba3;
+  --fg: #d6c8aa;
+  --muted: #97a99e;
+  --accent: #ce917f;
+  --on-accent: #11141b;
 }
 
 :root[data-theme='light'] {
   color-scheme: light;
 
-  --bg: #f1f3f4;
-  --surface: #e7ebed;
-  --line: #c9d0d6;
-  --line-strong: #6c7782;
-  --fg: #13181d;
-  --muted: #47515b;
-  --accent: #0e6572;
-  --on-accent: #ffffff;
+  --bg: #ede4cf;
+  --surface: #e0d5ba;
+  --line: #cdc1a3;
+  --line-strong: #7a725d;
+  --fg: #11141b;
+  --muted: #46594e;
+  --accent: #84483a;
+  --on-accent: #f7f1e1;
 }

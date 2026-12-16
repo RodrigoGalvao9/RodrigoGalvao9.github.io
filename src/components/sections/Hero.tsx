@@ -12,13 +12,13 @@ export function Hero() {
   return (
     <section id="top" className="flex min-h-[85vh] flex-col justify-center gap-12 py-20">
       <div>
-        <h1 className="text-display font-semibold">{profile.name}</h1>
+        <h1 className="font-display text-display font-medium">{profile.name}</h1>
         <p className="mt-4 text-lead text-muted">{profile.title}</p>
       </div>
 
       <div className="grid items-start gap-12 lg:grid-cols-[1fr_20rem]">
         <div className="flex flex-col gap-8">
-          <p className="max-w-[65ch] font-serif text-reading">{t(profile.hero.summary)}</p>
+          <p className="max-w-[65ch] text-reading">{t(profile.hero.summary)}</p>
 
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <Button href="#projects">{ui.cta.viewProjects}</Button>
