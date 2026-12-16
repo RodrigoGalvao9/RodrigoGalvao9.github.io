@@ -65,4 +65,19 @@ describe('applyLanguage', () => {
     applyLanguage('en')
     expect(document.documentElement.lang).toBe('en')
   })
+
+  it('keeps the tab title and meta description in the chosen language', () => {
+    const description = document.createElement('meta')
+    description.name = 'description'
+    document.head.append(description)
+
+    applyLanguage('pt')
+    expect(document.title).toBe('Rodrigo Galvão · Engenheiro de Software / Engenheiro de IA')
+    expect(description.content).toContain('Desenvolvedor full-stack')
+
+    applyLanguage('en')
+    expect(document.title).toBe('Rodrigo Galvão · Software Engineer / AI Engineer')
+    expect(description.content).toContain('Full-stack developer')
+    description.remove()
+  })
 })
