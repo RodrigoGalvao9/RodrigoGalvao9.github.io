@@ -1,0 +1,49 @@
+# Runs on every pull request to main. Mark "CI / Check and build" as a required
+# status check in the branch protection rules to block merges that fail.
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A new push to the same pull request replaces the run that is still going.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Check and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Test
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+      # Everything the site ships is a runtime dependency, so only those are
+      # audited; a problem in a dev tool is Dependabot's job, not a merge block.
+      - name: Audit runtime dependencies
+        run: npm audit --omit=dev --audit-level=high
