@@ -116,6 +116,9 @@ export interface WorldRegion {
   label: Localized<string>
   /** Where the label sits, in percent of the scene box. */
   labelAt: { x: number; y: number }
+  /** Clickable box, in percent of the scene box. */
+  area: { x: number; y: number; w: number; h: number }
+  text: Localized<string>
 }
 
 export interface World {

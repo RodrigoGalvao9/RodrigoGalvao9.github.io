@@ -10,21 +10,41 @@ export const world: World = {
       id: 'library',
       label: { en: 'library', pt: 'biblioteca' },
       labelAt: { x: 17, y: 84 },
+      area: { x: 5, y: 37, w: 27, h: 43 },
+      text: {
+        en: 'Books, slowly. More questions than answers.',
+        pt: 'Livros, aos poucos. Mais perguntas do que respostas.',
+      },
     },
     {
       id: 'planet',
       label: { en: 'small planet', pt: 'pequeno planeta' },
       labelAt: { x: 48, y: 45 },
+      area: { x: 37, y: 8, w: 21, h: 34 },
+      text: {
+        en: 'Physics, history and sociology: trying to understand how things work, people included.',
+        pt: 'Física, história e sociologia: tentar entender como as coisas funcionam, inclusive as pessoas.',
+      },
     },
     {
       id: 'workshop',
       label: { en: 'workshop', pt: 'oficina' },
       labelAt: { x: 82, y: 84 },
+      area: { x: 65, y: 41, w: 30, h: 34 },
+      text: {
+        en: 'Code, hardware and ideas in progress.',
+        pt: 'Código, hardware e ideias em andamento.',
+      },
     },
     {
       id: 'campfire',
       label: { en: 'campfire', pt: 'fogueira' },
       labelAt: { x: 50, y: 91 },
+      area: { x: 43, y: 58, w: 16, h: 27 },
+      text: {
+        en: 'Animals, fruit and wild adventures.',
+        pt: 'Animais, frutas e aventuras doidas.',
+      },
     },
   ],
 }
