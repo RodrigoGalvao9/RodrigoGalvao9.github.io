@@ -2,7 +2,10 @@ import type { Profile } from '../types/content'
 
 export const profile: Profile = {
   name: 'Rodrigo Galvão',
-  title: 'Software Engineer / AI Engineer',
+  title: {
+    en: 'Software Engineer / AI Engineer',
+    pt: 'Engenheiro de Software / Engenheiro de IA',
+  },
   location: {
     en: 'Olinda, PE, Brazil',
     pt: 'Olinda, PE, Brasil',

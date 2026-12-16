@@ -18,7 +18,7 @@ export function Hero() {
         <p className="mt-3 font-display text-heading-3 font-medium italic text-muted">
           {t(profile.hero.tagline)}
         </p>
-        <p className="mt-2 text-caption text-muted">{profile.title}</p>
+        <p className="mt-2 text-caption text-muted">{t(profile.title)}</p>
       </div>
 
       <WorldScene />

@@ -14,7 +14,7 @@ export type Localized<T> = Record<Language, T>
 
 export interface Profile {
   name: string
-  title: string
+  title: Localized<string>
   location: Localized<string>
   hero: {
     tagline: Localized<string>

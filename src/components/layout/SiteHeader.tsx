@@ -15,7 +15,7 @@ const MENU_ID = 'site-menu'
  * navigation and toggles open in a panel.
  */
 export function SiteHeader() {
-  const { ui } = useLang()
+  const { t, ui } = useLang()
   const activeId = useActiveSection(sectionIds)
   const [open, setOpen] = useState(false)
   const menuButton = useRef<HTMLButtonElement>(null)
@@ -36,7 +36,7 @@ export function SiteHeader() {
         <a href="#top" className="font-display text-heading-3 font-semibold">
           {profile.name}
         </a>
-        <p className="mt-1 hidden text-balance text-caption text-muted lg:block">{profile.title}</p>
+        <p className="mt-1 hidden text-balance text-caption text-muted lg:block">{t(profile.title)}</p>
 
         <button
           ref={menuButton}
