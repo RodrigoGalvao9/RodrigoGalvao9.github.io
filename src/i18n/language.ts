@@ -1,3 +1,4 @@
+import { siteDescription, siteTitle } from '../content/site'
 import { LANGUAGES, type Language } from '../types/content'
 
 export const LANGUAGE_STORAGE_KEY = 'lang'
@@ -43,4 +44,9 @@ export function detectBrowserLanguage(): Language {
 
 export function applyLanguage(language: Language): void {
   document.documentElement.lang = HTML_LANG[language]
+  // index.html carries the English text for crawlers; keep the tab in step.
+  document.title = siteTitle[language]
+  document
+    .querySelector('meta[name="description"]')
+    ?.setAttribute('content', siteDescription[language])
 }
