@@ -39,6 +39,12 @@ export interface UiStrings {
     linkedin: string
     links: string
   }
+  resume: {
+    title: string
+    download: string
+    onlyEnglish: string
+    onlyPortuguese: string
+  }
   projects: {
     screenshotSoon: string
     technologies: string
@@ -88,6 +94,12 @@ export const ui: Localized<UiStrings> = {
       linkedin: 'LinkedIn',
       links: 'Contact links',
     },
+    resume: {
+      title: 'Résumé',
+      download: 'Download résumé',
+      onlyEnglish: 'Available in English only.',
+      onlyPortuguese: 'Available in Portuguese only.',
+    },
     projects: {
       screenshotSoon: 'Screenshot coming soon',
       technologies: 'Technologies',
@@ -134,6 +146,12 @@ export const ui: Localized<UiStrings> = {
       github: 'GitHub',
       linkedin: 'LinkedIn',
       links: 'Links de contato',
+    },
+    resume: {
+      title: 'Currículo',
+      download: 'Baixar currículo',
+      onlyEnglish: 'Disponível apenas em inglês.',
+      onlyPortuguese: 'Disponível apenas em português.',
     },
     projects: {
       screenshotSoon: 'Screenshot em breve',
