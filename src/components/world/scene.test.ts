@@ -39,3 +39,40 @@ describe('scene', () => {
     expect(FRUIT_LANDINGS.length).toBeGreaterThanOrEqual(TREE_FRUIT.length)
   })
 })
+
+describe('the Morse LED', () => {
+  const MORSE: Record<string, string> = { R: '.-.', G: '--.' }
+
+  /** The timeline the word should produce, one entry per unit: on or off. */
+  function expected(word: string): boolean[] {
+    const units: boolean[] = []
+    ;[...word].forEach((letter, index) => {
+      ;[...(MORSE[letter] ?? '')].forEach((sign, position, signs) => {
+        units.push(...Array<boolean>(sign === '.' ? 1 : 3).fill(true))
+        if (position < signs.length - 1) units.push(false)
+      })
+      if (index < word.length - 1) units.push(false, false, false)
+    })
+    return [...units, ...Array<boolean>(7).fill(false)]
+  }
+
+  it('blinks RG, with the standard timing, in the stylesheet', () => {
+    const block = /@keyframes w-morse \{([^}]*(?:\}[^}]*)*?)\n\}/.exec(css)?.[1] ?? ''
+    const stops = [...block.matchAll(/([\d.]+)% \{ opacity: (\d); \}/g)].map((match) => ({
+      at: Number(match[1]),
+      on: match[2] === '1',
+    }))
+    const timeline = expected('RG')
+    expect(timeline).toHaveLength(26)
+    const sampled = timeline.map((_, unit) => {
+      const t = ((unit + 0.5) / timeline.length) * 100
+      return [...stops].reverse().find((stop) => stop.at <= t)?.on
+    })
+    expect(sampled).toEqual(timeline)
+  })
+
+  it('lasts as many seconds as there are units', () => {
+    expect(css).toMatch(/animation: w-morse 9\.1s /)
+    expect(26 * 0.35).toBeCloseTo(9.1)
+  })
+})

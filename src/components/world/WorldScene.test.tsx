@@ -159,3 +159,23 @@ describe('the fruit tree', () => {
     expect(said()).toEqual(['g ≈ 9,8 m/s²'])
   })
 })
+
+describe('the circuit board', () => {
+  it('spells out what its LED blinks when looked at', async () => {
+    mockBrowserLanguages(['en-US'])
+    const user = userEvent.setup()
+    renderWithProviders(<WorldScene />)
+    expect(document.querySelector('.w-layer-led')).not.toBeNull()
+    await user.click(screen.getByRole('button', { name: 'Look at the circuit board' }))
+    expect(said()).toEqual(['.-. --. = RG'])
+  })
+
+  it('is named in Portuguese and works with the keyboard', async () => {
+    mockBrowserLanguages(['pt-BR'])
+    const user = userEvent.setup()
+    renderWithProviders(<WorldScene />)
+    screen.getByRole('button', { name: 'Olhar a placa de circuito' }).focus()
+    await user.keyboard('{Enter}')
+    expect(said()).toEqual(['.-. --. = RG'])
+  })
+})
