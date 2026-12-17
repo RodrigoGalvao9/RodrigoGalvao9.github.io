@@ -129,6 +129,19 @@ export interface CatStep {
 }
 
 export interface World {
+  tree: {
+    label: Localized<string>
+    /** Where the crown is, in percent of the scene box. */
+    at: { x: number; y: number }
+    /** Where its speech bubble sits: the sky beside it, clear of the labels. */
+    bubbleAt: { x: number; y: number }
+    /** Said when the first fruit of a round falls. */
+    first: Localized<string>
+    /** Said for the other fruit; `{n}` becomes the number on the ground. */
+    count: Localized<string>
+    /** Said when the tree is bare and grows its fruit back. */
+    again: Localized<string>
+  }
   cat: {
     /** Names the button, so it says what pressing it does. */
     label: Localized<string>

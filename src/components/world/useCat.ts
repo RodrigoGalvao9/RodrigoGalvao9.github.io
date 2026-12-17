@@ -1,8 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useState } from 'react'
 import { world } from '../../content/world'
 import type { CatPose, Localized } from '../../types/content'
-
-const BUBBLE_MS = 2400
+import { useBubble } from './useBubble'
 
 export interface Cat {
   pose: CatPose
@@ -11,22 +10,17 @@ export interface Cat {
   pet: () => void
 }
 
-/** Each press moves the cat to its next step; the bubble clears by itself. */
+/** Each press moves the cat to its next step. */
 export function useCat(): Cat {
   const [step, setStep] = useState(-1)
-  const [said, setSaid] = useState<Localized<string> | null>(null)
-  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
-
-  useEffect(() => () => clearTimeout(timer.current), [])
+  const { said, say } = useBubble()
 
   const pet = useCallback(() => {
     const next = (step + 1) % world.cat.steps.length
-    const current = world.cat.steps[next]
     setStep(next)
-    setSaid(current?.say ?? null)
-    clearTimeout(timer.current)
-    timer.current = setTimeout(() => setSaid(null), BUBBLE_MS)
-  }, [step])
+    const current = world.cat.steps[next]
+    if (current) say(current.say)
+  }, [step, say])
 
   const pose: CatPose = step < 0 ? 'sit' : (world.cat.steps[step]?.pose ?? 'sit')
   return { pose, said, pet }

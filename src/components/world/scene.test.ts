@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { FILLS } from './pixels'
-import { buildScene } from './scene'
+import { FRUIT_LANDINGS, TREE_FRUIT, buildScene } from './scene'
 
 const css = readFileSync(resolve(process.cwd(), 'src/styles/world.css'), 'utf8')
 
@@ -31,5 +31,11 @@ describe('scene', () => {
       expect(css.match(re)?.length ?? 0, fill).toBeGreaterThanOrEqual(2)
       expect(css).toContain(`.w-${fill} {`)
     }
+  })
+
+  it('paints one layer per hanging fruit, and every fruit has somewhere to land', () => {
+    const ids = layers.map((layer) => layer.id)
+    TREE_FRUIT.forEach((_, i) => expect(ids).toContain(`fruit-${i}`))
+    expect(FRUIT_LANDINGS.length).toBeGreaterThanOrEqual(TREE_FRUIT.length)
   })
 })

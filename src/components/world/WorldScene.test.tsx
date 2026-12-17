@@ -10,6 +10,14 @@ beforeEach(() => {
   window.localStorage.clear()
 })
 
+/** Everything currently said in the scene's speech bubbles. */
+function said() {
+  return screen
+    .getAllByRole('status')
+    .map((bubble) => bubble.textContent)
+    .filter(Boolean)
+}
+
 function region(id: string) {
   const found = world.regions.find((r) => r.id === id)
   if (!found) throw new Error(`Missing region ${id}`)
@@ -72,19 +80,19 @@ describe('the cat', () => {
     expect(document.querySelectorAll('[class*="w-layer-cat-"]')).toHaveLength(1)
 
     await user.click(cat)
-    expect(screen.getByRole('status')).toHaveTextContent('meow')
+    expect(said()).toEqual(['meow'])
     expect(pose()).toBe('sit')
 
     await user.click(cat)
-    expect(screen.getByRole('status')).toHaveTextContent('zzz')
+    expect(said()).toEqual(['zzz'])
     expect(pose()).toBe('sleep')
 
     await user.click(cat)
-    expect(screen.getByRole('status')).toHaveTextContent('purr')
+    expect(said()).toEqual(['purr'])
     expect(pose()).toBe('sit')
 
     await user.click(cat)
-    expect(screen.getByRole('status')).toHaveTextContent('meow')
+    expect(said()).toEqual(['meow'])
   })
 
   it('speaks Portuguese and can be pressed with the keyboard', async () => {
@@ -93,7 +101,7 @@ describe('the cat', () => {
     renderWithProviders(<WorldScene />)
     screen.getByRole('button', { name: 'Fazer carinho no gato' }).focus()
     await user.keyboard('{Enter}')
-    expect(screen.getByRole('status')).toHaveTextContent('miau')
+    expect(said()).toEqual(['miau'])
   })
 
   it('lets the bubble fade after a moment', async () => {
@@ -102,11 +110,52 @@ describe('the cat', () => {
     const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
     renderWithProviders(<WorldScene />)
     await user.click(screen.getByRole('button', { name: 'Pet the cat' }))
-    expect(screen.getByRole('status')).toHaveTextContent('meow')
+    expect(said()).toEqual(['meow'])
     await act(async () => {
       vi.advanceTimersByTime(3000)
     })
-    expect(screen.getByRole('status')).toBeEmptyDOMElement()
+    expect(said()).toEqual([])
     vi.useRealTimers()
+  })
+})
+
+describe('the fruit tree', () => {
+  const hanging = () => document.querySelectorAll('[class*="w-layer-fruit-"]').length
+  const fallen = () => document.querySelectorAll('.w-fruit-fall').length
+
+  it('drops one fruit per shake, counts them, and grows them back when bare', async () => {
+    mockBrowserLanguages(['en-US'])
+    const user = userEvent.setup()
+    renderWithProviders(<WorldScene />)
+    const tree = screen.getByRole('button', { name: 'Shake the tree' })
+    expect(hanging()).toBe(4)
+    expect(fallen()).toBe(0)
+
+    await user.click(tree)
+    expect(hanging()).toBe(3)
+    expect(fallen()).toBe(1)
+    expect(said()).toEqual(['g ≈ 9.8 m/s²'])
+
+    await user.click(tree)
+    expect(said()).toEqual(['fruit: 2'])
+    await user.click(tree)
+    await user.click(tree)
+    expect(hanging()).toBe(0)
+    expect(fallen()).toBe(4)
+    expect(said()).toEqual(['fruit: 4'])
+
+    await user.click(tree)
+    expect(hanging()).toBe(4)
+    expect(fallen()).toBe(0)
+    expect(said()).toEqual(['again!'])
+  })
+
+  it('speaks Portuguese and works with the keyboard', async () => {
+    mockBrowserLanguages(['pt-BR'])
+    const user = userEvent.setup()
+    renderWithProviders(<WorldScene />)
+    screen.getByRole('button', { name: 'Sacudir a árvore' }).focus()
+    await user.keyboard(' ')
+    expect(said()).toEqual(['g ≈ 9,8 m/s²'])
   })
 })

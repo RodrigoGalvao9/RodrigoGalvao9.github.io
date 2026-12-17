@@ -167,3 +167,25 @@
   50%  { transform: translate(1px, -2px); }
   75%  { transform: translate(0, -1px); }
 }
+
+/* A shaken fruit drops in whole-pixel steps, bounces once and stays put. The
+   element sits at its resting place; --dx and --dy are how far it started
+   away, in scene pixels. Without motion it simply is where it landed. */
+@media (prefers-reduced-motion: no-preference) {
+  .w-fruit-fall {
+    animation: w-drop 0.9s steps(1, end) both;
+  }
+}
+
+@keyframes w-drop {
+  0%   { transform: translate(calc(var(--dx) * 1px),     calc(var(--dy) * -1px)); }
+  10%  { transform: translate(calc(var(--dx) * 0.857px), calc(var(--dy) * -0.98px)); }
+  20%  { transform: translate(calc(var(--dx) * 0.714px), calc(var(--dy) * -0.918px)); }
+  30%  { transform: translate(calc(var(--dx) * 0.571px), calc(var(--dy) * -0.816px)); }
+  40%  { transform: translate(calc(var(--dx) * 0.429px), calc(var(--dy) * -0.673px)); }
+  50%  { transform: translate(calc(var(--dx) * 0.286px), calc(var(--dy) * -0.49px)); }
+  60%  { transform: translate(calc(var(--dx) * 0.143px), calc(var(--dy) * -0.265px)); }
+  70%  { transform: translate(0, 0); }
+  80%  { transform: translate(0, -2px); }
+  90%  { transform: translate(0, 0); }
+}
