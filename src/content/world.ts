@@ -5,6 +5,14 @@ export const world: World = {
     en: 'Illustration of a small pixel-art world: a library, a small ringed planet, a workshop and a campfire with a cat beside it.',
     pt: 'Ilustração de um pequeno mundo em pixel art: uma biblioteca, um pequeno planeta com anéis, uma oficina e uma fogueira com um gato ao lado.',
   },
+  tree: {
+    label: { en: 'Shake the tree', pt: 'Sacudir a árvore' },
+    at: { x: 38.5, y: 57.3 },
+    bubbleAt: { x: 22, y: 30 },
+    first: { en: 'g ≈ 9.8 m/s²', pt: 'g ≈ 9,8 m/s²' },
+    count: { en: 'fruit: {n}', pt: 'frutas: {n}' },
+    again: { en: 'again!', pt: 'de novo!' },
+  },
   cat: {
     label: { en: 'Pet the cat', pt: 'Fazer carinho no gato' },
     at: { x: 56.25, y: 70.8 },

@@ -128,8 +128,26 @@ function paintLibrary(c: Canvas): void {
 function paintFruitTree(c: Canvas): void {
   c.rect(73, 61, 2, 9, 'wood')
   c.disc(74, 55, 7, (dx, dy) => (dx - dy < -3 ? 'foliage-dark' : 'foliage'))
-  for (const [dx, dy] of [[-3, -1], [2, 2], [-1, 3], [4, -3]] as const) c.set(74 + dx, 55 + dy, 'fruit')
+  // The fruit hangs in its own layers, so each one can fall.
 }
+
+/** Top-left corner of each 2 × 2 fruit hanging on the tree. */
+export const TREE_FRUIT: readonly (readonly [number, number])[] = [
+  [71, 54],
+  [76, 57],
+  [73, 58],
+  [78, 52],
+]
+
+/** Where fallen fruit comes to rest, in the order it falls. */
+export const FRUIT_LANDINGS: readonly (readonly [number, number])[] = [
+  [68, 72],
+  [79, 71],
+  [71, 74],
+  [82, 73],
+  [65, 71],
+  [76, 74],
+]
 
 function paintWorkshop(c: Canvas): void {
   gable(c, 150, 46, 57, 24, 'roof', 'roof-shade')
@@ -297,6 +315,7 @@ export function buildScene(): SceneLayer[] {
       paintFire(c)
       paintGroundDetails(c)
     }),
+    ...TREE_FRUIT.map(([x, y], i) => layer(`fruit-${i}`, (c) => c.rect(x, y, 2, 2, 'fruit'))),
     layer('cat-sit', paintCatSitting),
     layer('cat-sleep', paintCatSleeping),
     layer('stars', paintStars),

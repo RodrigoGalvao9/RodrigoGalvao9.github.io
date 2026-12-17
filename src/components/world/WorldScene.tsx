@@ -2,13 +2,27 @@ import { useRef, useState } from 'react'
 import { world } from '../../content/world'
 import { useParallax } from '../../hooks/useParallax'
 import { useLang } from '../../i18n/useLang'
-import type { WorldRegionId } from '../../types/content'
-import { buildScene } from './scene'
+import type { Localized, WorldRegionId } from '../../types/content'
+import { TREE_FRUIT, buildScene } from './scene'
 import { useCat } from './useCat'
+import { useTree } from './useTree'
 import { HEIGHT, WIDTH } from './pixels'
 
 // Painted once at load; the scene never changes between renders.
 const layers = buildScene()
+
+function Bubble({ at, said }: { at: { x: number; y: number }; said: Localized<string> | null }) {
+  const { t } = useLang()
+  return (
+    <span
+      role="status"
+      style={{ left: `${at.x}%`, top: `${at.y}%` }}
+      className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-sm bg-bg/85 px-1.5 py-0.5 font-mono text-[0.6875rem] text-fg empty:hidden md:text-caption"
+    >
+      {said ? t(said) : null}
+    </span>
+  )
+}
 
 export function WorldScene() {
   const { t, ui } = useLang()
@@ -16,6 +30,7 @@ export function WorldScene() {
   const stage = useRef<HTMLDivElement>(null)
   useParallax(stage)
   const cat = useCat()
+  const tree = useTree()
   const current = world.regions.find((region) => region.id === selected)
 
   return (
@@ -33,13 +48,33 @@ export function WorldScene() {
           className="block size-full"
         >
           {layers
-            .filter((layer) => !layer.id.startsWith('cat-') || layer.id === `cat-${cat.pose}`)
+            .filter((layer) => {
+              if (layer.id.startsWith('cat-')) return layer.id === `cat-${cat.pose}`
+              if (layer.id.startsWith('fruit-')) {
+                const index = Number(layer.id.slice('fruit-'.length))
+                return index >= TREE_FRUIT.length - tree.hanging
+              }
+              return true
+            })
             .map((layer) => (
             <g key={layer.id} className={`w-layer-${layer.id}`}>
               {layer.paths.map(([fill, d]) => (
                 <path key={fill} d={d} className={`w-${fill}`} />
               ))}
             </g>
+          ))}
+          {tree.fallen.map((fruit) => (
+            <rect
+              key={fruit.id}
+              x={fruit.x}
+              y={fruit.y}
+              width={2}
+              height={2}
+              className="w-fruit w-fruit-fall"
+              style={
+                { '--dx': fruit.drift, '--dy': fruit.drop } as React.CSSProperties
+              }
+            />
           ))}
         </svg>
 
@@ -73,6 +108,16 @@ export function WorldScene() {
           )
         })}
 
+        <button
+          type="button"
+          onClick={tree.shake}
+          style={{ left: `${world.tree.at.x}%`, top: `${world.tree.at.y}%` }}
+          className="absolute h-[max(2.75rem,16.7%)] w-[max(2.75rem,8.3%)] -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-md outline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+        >
+          <span className="sr-only">{t(world.tree.label)}</span>
+        </button>
+        <Bubble at={world.tree.bubbleAt} said={tree.said} />
+
         {/* Added last, so it sits above the campfire region it overlaps. */}
         <button
           type="button"
@@ -82,13 +127,7 @@ export function WorldScene() {
         >
           <span className="sr-only">{t(world.cat.label)}</span>
         </button>
-        <span
-          role="status"
-          style={{ left: `${world.cat.at.x}%`, top: `${world.cat.at.y - 9}%` }}
-          className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-sm bg-bg/85 px-1.5 py-0.5 font-mono text-[0.6875rem] text-fg empty:hidden md:text-caption"
-        >
-          {cat.said ? t(cat.said) : null}
-        </span>
+        <Bubble at={{ x: world.cat.at.x, y: world.cat.at.y - 9 }} said={cat.said} />
       </div>
 
       <p
