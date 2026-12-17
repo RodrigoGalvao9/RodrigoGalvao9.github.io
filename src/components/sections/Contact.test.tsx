@@ -20,7 +20,11 @@ describe('Contact', () => {
     )
     const email = profile.links.email ?? ''
     expect(screen.getByRole('link', { name: email })).toHaveAttribute('href', `mailto:${email}`)
-    expect(screen.getAllByRole('link')).toHaveLength(3)
+
+    // The résumé download only exists when a file is in src/assets/resume, so
+    // it is left out here and covered by ResumeDownload.test.tsx.
+    const links = screen.getAllByRole('link').filter((link) => !link.hasAttribute('download'))
+    expect(links).toHaveLength(3)
   })
 
   it('shows the pitch and has no form', () => {
