@@ -5,6 +5,15 @@ export const world: World = {
     en: 'Illustration of a small pixel-art world: a library, a small ringed planet, a workshop and a campfire with a cat beside it.',
     pt: 'Ilustração de um pequeno mundo em pixel art: uma biblioteca, um pequeno planeta com anéis, uma oficina e uma fogueira com um gato ao lado.',
   },
+  cat: {
+    label: { en: 'Pet the cat', pt: 'Fazer carinho no gato' },
+    at: { x: 56.25, y: 70.8 },
+    steps: [
+      { pose: 'sit', say: { en: 'meow', pt: 'miau' } },
+      { pose: 'sleep', say: { en: 'zzz', pt: 'zzz' } },
+      { pose: 'sit', say: { en: 'purr', pt: 'ron-ron' } },
+    ],
+  },
   regions: [
     {
       id: 'library',

@@ -1,6 +1,6 @@
-import { screen } from '@testing-library/react'
+import { act, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { world } from '../../content/world'
 import { mockBrowserLanguages } from '../../test/browserLanguages'
 import { renderWithProviders } from '../../test/renderWithProviders'
@@ -57,5 +57,56 @@ describe('WorldScene', () => {
     expect(screen.getByRole('button', { name: region('library').label.en })).toHaveFocus()
     await user.keyboard('{Enter}')
     expect(screen.getByText(region('library').text.en)).toBeInTheDocument()
+  })
+})
+
+describe('the cat', () => {
+  const pose = () => (document.querySelector('.w-layer-cat-sleep') ? 'sleep' : 'sit')
+
+  it('sits at first and answers each press, then sleeps, wakes and repeats', async () => {
+    mockBrowserLanguages(['en-US'])
+    const user = userEvent.setup()
+    renderWithProviders(<WorldScene />)
+    const cat = screen.getByRole('button', { name: 'Pet the cat' })
+    expect(pose()).toBe('sit')
+    expect(document.querySelectorAll('[class*="w-layer-cat-"]')).toHaveLength(1)
+
+    await user.click(cat)
+    expect(screen.getByRole('status')).toHaveTextContent('meow')
+    expect(pose()).toBe('sit')
+
+    await user.click(cat)
+    expect(screen.getByRole('status')).toHaveTextContent('zzz')
+    expect(pose()).toBe('sleep')
+
+    await user.click(cat)
+    expect(screen.getByRole('status')).toHaveTextContent('purr')
+    expect(pose()).toBe('sit')
+
+    await user.click(cat)
+    expect(screen.getByRole('status')).toHaveTextContent('meow')
+  })
+
+  it('speaks Portuguese and can be pressed with the keyboard', async () => {
+    mockBrowserLanguages(['pt-BR'])
+    const user = userEvent.setup()
+    renderWithProviders(<WorldScene />)
+    screen.getByRole('button', { name: 'Fazer carinho no gato' }).focus()
+    await user.keyboard('{Enter}')
+    expect(screen.getByRole('status')).toHaveTextContent('miau')
+  })
+
+  it('lets the bubble fade after a moment', async () => {
+    mockBrowserLanguages(['en-US'])
+    vi.useFakeTimers({ shouldAdvanceTime: true })
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
+    renderWithProviders(<WorldScene />)
+    await user.click(screen.getByRole('button', { name: 'Pet the cat' }))
+    expect(screen.getByRole('status')).toHaveTextContent('meow')
+    await act(async () => {
+      vi.advanceTimersByTime(3000)
+    })
+    expect(screen.getByRole('status')).toBeEmptyDOMElement()
+    vi.useRealTimers()
   })
 })

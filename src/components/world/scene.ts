@@ -167,7 +167,10 @@ function paintFire(c: Canvas): void {
   for (const sx of [86, 89, 99, 102]) c.rect(sx, 72, 2, 2, 'stone')
   c.rect(88, 71, 14, 2, 'wood-dark')
   c.rect(90, 70, 10, 2, 'wood')
-  // A cat that watches the fire.
+}
+
+/** The cat that watches the fire. It has two poses, shown one at a time. */
+function paintCatSitting(c: Canvas): void {
   c.sprite(103, 64, [
     'k.k.......',
     'kkkk......',
@@ -178,6 +181,19 @@ function paintFire(c: Canvas): void {
     '.kkkkkkkkk',
     '.kk.kk.kk.',
   ], { k: 'ink', e: 'ember' })
+}
+
+function paintCatSleeping(c: Canvas): void {
+  c.sprite(103, 64, [
+    '..........',
+    '..........',
+    '..........',
+    '....kkkk..',
+    'k.kkkkkkk.',
+    'kkkkkkkkk.',
+    'kkkkkkkkkk',
+    '.kkkkkkkk.',
+  ], { k: 'ink' })
 }
 
 function paintFlame(c: Canvas): void {
@@ -281,6 +297,8 @@ export function buildScene(): SceneLayer[] {
       paintFire(c)
       paintGroundDetails(c)
     }),
+    layer('cat-sit', paintCatSitting),
+    layer('cat-sleep', paintCatSleeping),
     layer('stars', paintStars),
     layer('glow', paintGlow),
     layer('smoke', paintSmoke),
