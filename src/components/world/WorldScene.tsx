@@ -4,6 +4,7 @@ import { useParallax } from '../../hooks/useParallax'
 import { useLang } from '../../i18n/useLang'
 import type { WorldRegionId } from '../../types/content'
 import { buildScene } from './scene'
+import { useCat } from './useCat'
 import { HEIGHT, WIDTH } from './pixels'
 
 // Painted once at load; the scene never changes between renders.
@@ -14,6 +15,7 @@ export function WorldScene() {
   const [selected, setSelected] = useState<WorldRegionId | null>(null)
   const stage = useRef<HTMLDivElement>(null)
   useParallax(stage)
+  const cat = useCat()
   const current = world.regions.find((region) => region.id === selected)
 
   return (
@@ -30,7 +32,9 @@ export function WorldScene() {
           shapeRendering="crispEdges"
           className="block size-full"
         >
-          {layers.map((layer) => (
+          {layers
+            .filter((layer) => !layer.id.startsWith('cat-') || layer.id === `cat-${cat.pose}`)
+            .map((layer) => (
             <g key={layer.id} className={`w-layer-${layer.id}`}>
               {layer.paths.map(([fill, d]) => (
                 <path key={fill} d={d} className={`w-${fill}`} />
@@ -68,6 +72,23 @@ export function WorldScene() {
             </button>
           )
         })}
+
+        {/* Added last, so it sits above the campfire region it overlaps. */}
+        <button
+          type="button"
+          onClick={cat.pet}
+          style={{ left: `${world.cat.at.x}%`, top: `${world.cat.at.y}%` }}
+          className="absolute size-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-md outline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+        >
+          <span className="sr-only">{t(world.cat.label)}</span>
+        </button>
+        <span
+          role="status"
+          style={{ left: `${world.cat.at.x}%`, top: `${world.cat.at.y - 9}%` }}
+          className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-sm bg-bg/85 px-1.5 py-0.5 font-mono text-[0.6875rem] text-fg empty:hidden md:text-caption"
+        >
+          {cat.said ? t(cat.said) : null}
+        </span>
       </div>
 
       <p

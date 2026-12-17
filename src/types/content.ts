@@ -121,7 +121,22 @@ export interface WorldRegion {
   text: Localized<string>
 }
 
+export type CatPose = 'sit' | 'sleep'
+
+export interface CatStep {
+  pose: CatPose
+  say: Localized<string>
+}
+
 export interface World {
+  cat: {
+    /** Names the button, so it says what pressing it does. */
+    label: Localized<string>
+    /** Where the cat is, in percent of the scene box. */
+    at: { x: number; y: number }
+    /** One step per press, repeating. */
+    steps: readonly CatStep[]
+  }
   /** Describes the whole illustration for assistive technology. */
   description: Localized<string>
   regions: readonly WorldRegion[]
