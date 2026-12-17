@@ -129,6 +129,13 @@ export interface CatStep {
 }
 
 export interface World {
+  board: {
+    label: Localized<string>
+    /** Where the circuit board is, in percent of the scene box. */
+    at: { x: number; y: number }
+    /** What the blinking LED says, written out. */
+    say: Localized<string>
+  }
   tree: {
     label: Localized<string>
     /** Where the crown is, in percent of the scene box. */

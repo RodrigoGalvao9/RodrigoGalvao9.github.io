@@ -5,6 +5,11 @@ export const world: World = {
     en: 'Illustration of a small pixel-art world: a library, a small ringed planet, a workshop and a campfire with a cat beside it.',
     pt: 'Ilustração de um pequeno mundo em pixel art: uma biblioteca, um pequeno planeta com anéis, uma oficina e uma fogueira com um gato ao lado.',
   },
+  board: {
+    label: { en: 'Look at the circuit board', pt: 'Olhar a placa de circuito' },
+    at: { x: 92.5, y: 68.8 },
+    say: { en: '.-. --. = RG', pt: '.-. --. = RG' },
+  },
   tree: {
     label: { en: 'Shake the tree', pt: 'Sacudir a árvore' },
     at: { x: 38.5, y: 57.3 },

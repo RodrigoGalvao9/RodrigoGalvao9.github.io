@@ -18,6 +18,7 @@ function mulberry32(seed: number): () => number {
 
 const ORB = { x: 166, y: 16, r: 6 }
 const PLANET = { x: 92, y: 27, r: 11 }
+const LED = { x: 180, y: 63 }
 
 function paintSky(c: Canvas): void {
   const bands: [Fill, number][] = [
@@ -178,6 +179,8 @@ function paintWorkshop(c: Canvas): void {
   c.rect(173, 62, 9, 8, 'board')
   for (const [dx, dy] of [[1, 1], [3, 1], [5, 3], [1, 4], [7, 5], [4, 6]] as const) c.set(173 + dx, 62 + dy, 'trace')
   c.rect(175, 64, 3, 3, 'ink')
+  // The housing of an LED; the light itself is its own layer (see paintLed).
+  c.set(LED.x, LED.y, 'ink')
 }
 
 function paintFire(c: Canvas): void {
@@ -212,6 +215,11 @@ function paintCatSleeping(c: Canvas): void {
     'kkkkkkkkkk',
     '.kkkkkkkk.',
   ], { k: 'ink' })
+}
+
+/** The LED on the circuit board; it blinks in Morse code (see world.css). */
+function paintLed(c: Canvas): void {
+  c.set(LED.x, LED.y, 'hot')
 }
 
 function paintFlame(c: Canvas): void {
@@ -322,5 +330,6 @@ export function buildScene(): SceneLayer[] {
     layer('glow', paintGlow),
     layer('smoke', paintSmoke),
     layer('flame', paintFlame),
+    layer('led', paintLed),
   ]
 }

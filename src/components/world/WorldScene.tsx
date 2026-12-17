@@ -5,6 +5,7 @@ import { useLang } from '../../i18n/useLang'
 import type { Localized, WorldRegionId } from '../../types/content'
 import { TREE_FRUIT, buildScene } from './scene'
 import { useCat } from './useCat'
+import { useBubble } from './useBubble'
 import { useTree } from './useTree'
 import { HEIGHT, WIDTH } from './pixels'
 
@@ -31,6 +32,7 @@ export function WorldScene() {
   useParallax(stage)
   const cat = useCat()
   const tree = useTree()
+  const board = useBubble()
   const current = world.regions.find((region) => region.id === selected)
 
   return (
@@ -117,6 +119,16 @@ export function WorldScene() {
           <span className="sr-only">{t(world.tree.label)}</span>
         </button>
         <Bubble at={world.tree.bubbleAt} said={tree.said} />
+
+        <button
+          type="button"
+          onClick={() => board.say(world.board.say)}
+          style={{ left: `${world.board.at.x}%`, top: `${world.board.at.y}%` }}
+          className="absolute h-[max(2.75rem,8.3%)] w-[max(2.75rem,4.7%)] -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-md outline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+        >
+          <span className="sr-only">{t(world.board.label)}</span>
+        </button>
+        <Bubble at={{ x: world.board.at.x - 3, y: world.board.at.y - 14 }} said={board.said} />
 
         {/* Added last, so it sits above the campfire region it overlaps. */}
         <button
