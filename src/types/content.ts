@@ -149,6 +149,15 @@ export interface World {
     /** Said when the tree is bare and grows its fruit back. */
     again: Localized<string>
   }
+  shelf: {
+    label: Localized<string>
+    /** Where the stack of books is, in percent of the scene box. */
+    at: { x: number; y: number }
+    /** Where the title appears: the sky above the library. */
+    bubbleAt: { x: number; y: number }
+    /** Titles only, one per press, in order and repeating. */
+    titles: readonly Localized<string>[]
+  }
   planet: {
     label: Localized<string>
     /** Where the planet is, in percent of the scene box. */
