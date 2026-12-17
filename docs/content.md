@@ -68,6 +68,7 @@ previews and must be updated by hand; a test fails if they drift from the profil
   JSON-LD `Person` block.
 - `public/sitemap.xml` and `public/robots.txt`, only if the site address changes
   (also `SITE_URL` in `src/content/site.ts`).
+- `public/humans.txt`, the credits file, and `src/lib/consoleGreeting.ts`, the browser console message
 
 ## Change the hero scene
 

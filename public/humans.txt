@@ -1,0 +1,17 @@
+/* TEAM */
+Name: Rodrigo Galvão
+Role: Software Engineer / AI Engineer
+Site: https://rodrigogalvao9.github.io/
+GitHub: https://github.com/RodrigoGalvao9
+LinkedIn: https://www.linkedin.com/in/rodrigo-galvao9/
+
+/* THANKS */
+Cormorant Garamond, Inter and JetBrains Mono, for the letters.
+The open source maintainers behind every dependency in package.json.
+
+/* SITE */
+Source: https://github.com/RodrigoGalvao9/RodrigoGalvao9.github.io
+Standards: HTML5, CSS3, WCAG 2.2 AA
+Components: React, TypeScript, Vite, Tailwind CSS
+Hosting: GitHub Pages
+Notes: The pixel-art world is painted by code, no image files.

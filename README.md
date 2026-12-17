@@ -41,7 +41,7 @@ Then open the address Vite prints (usually <http://localhost:5173>).
 ```text
 .github/            Workflows (CI, CodeQL, deploy, labeler), Dependabot, label rules
 docs/               Guides: content, design decisions, deployment
-public/             Files served as they are: icons, share image, robots.txt, sitemap
+public/             Files served as they are: icons, share image, robots.txt, sitemap, humans.txt
 src/
   assets/resume/    Résumé files (resume.en.pdf, resume.pt.pdf) picked up at build time
   components/
