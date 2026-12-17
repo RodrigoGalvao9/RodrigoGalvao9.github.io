@@ -72,3 +72,7 @@ Changes go through a pull request to `main`. The CI runs the checks listed above
 CodeQL scans the code and Dependabot keeps dependencies current. Commit messages,
 code and documentation are written in English; only the site's own content is
 bilingual, and it lives in `src/content/`.
+
+## License
+
+[MIT](LICENSE).

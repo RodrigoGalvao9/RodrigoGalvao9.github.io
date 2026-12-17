@@ -1,14 +1,14 @@
-import indexHtml from '../../index.html?raw'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { THEME_STORAGE_KEY } from './theme'
+import { indexDocument } from '../test/indexDocument'
 import { mockSystemTheme } from '../test/matchMedia'
 
 // Runs the exact script shipped in index.html, so it cannot drift from the
 // React side (same storage key, same fallback).
 function runInlineScript() {
-  const match = /<script>([\s\S]*?)<\/script>/.exec(indexHtml)
-  if (!match?.[1]) throw new Error('Inline theme script not found in index.html')
-  new Function(match[1])()
+  const source = indexDocument.querySelector('script:not([src]):not([type])')?.textContent
+  if (!source) throw new Error('Inline theme script not found in index.html')
+  new Function(source)()
 }
 
 beforeEach(() => {

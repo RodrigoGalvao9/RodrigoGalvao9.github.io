@@ -3,20 +3,19 @@ import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { profile } from './content/profile'
 import { SITE_URL, siteDescription, siteTitle } from './content/site'
+import { indexDocument, metaContent } from './test/indexDocument'
 
 const read = (file: string) => readFileSync(resolve(process.cwd(), file), 'utf8')
-const html = read('index.html')
-const meta = (attr: 'name' | 'property', key: string) =>
-  new RegExp(`<meta\\s+${attr}="${key}"\\s+content="([^"]*)"`).exec(html)?.[1]
+const meta = metaContent
 
 describe('index.html metadata', () => {
   it('has the English title and description from the content data', () => {
-    expect(html).toContain(`<title>${siteTitle.en}</title>`)
+    expect(indexDocument.title).toBe(siteTitle.en)
     expect(meta('name', 'description')).toBe(siteDescription.en)
   })
 
   it('has a canonical link and matching Open Graph and Twitter tags', () => {
-    expect(html).toContain(`<link rel="canonical" href="${SITE_URL}" />`)
+    expect(indexDocument.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(SITE_URL)
     expect(meta('property', 'og:url')).toBe(SITE_URL)
     expect(meta('property', 'og:title')).toBe(siteTitle.en)
     expect(meta('property', 'og:description')).toBe(siteDescription.en)
@@ -37,7 +36,7 @@ describe('index.html metadata', () => {
   })
 
   it('describes the person with structured data from the profile', () => {
-    const json = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html)?.[1] ?? ''
+    const json = indexDocument.querySelector('script[type="application/ld+json"]')?.textContent ?? ''
     const data = JSON.parse(json)
     expect(data['@type']).toBe('Person')
     expect(data.name).toBe(profile.name)
