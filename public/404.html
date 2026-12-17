@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>404 · Rodrigo Galvão</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!--
+      GitHub Pages serves this file for any address that does not exist, at any
+      depth, so every URL here is absolute and nothing is loaded from other files.
+      The colors repeat src/styles/tokens.css (src/notFound.test.ts checks they
+      match). Both languages are in the markup; the script only picks one.
+    -->
+    <script>
+      (function () {
+        var root = document.documentElement
+        var theme
+        var lang
+        try {
+          var storedTheme = localStorage.getItem('theme')
+          if (storedTheme === 'light' || storedTheme === 'dark') theme = storedTheme
+          var storedLang = localStorage.getItem('lang')
+          if (storedLang === 'en' || storedLang === 'pt') lang = storedLang
+        } catch (e) {}
+        if (!theme) {
+          theme =
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches
+              ? 'light'
+              : 'dark'
+        }
+        if (!lang) {
+          var preferred = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language]
+          lang = /^pt/i.test(preferred[0] || '') ? 'pt' : 'en'
+        }
+        root.dataset.theme = theme
+        root.lang = lang
+      })()
+    </script>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #11141b;
+        --surface: #252b39;
+        --line-strong: #7f8ba3;
+        --fg: #d6c8aa;
+        --muted: #97a99e;
+        --accent: #ce917f;
+        --on-accent: #11141b;
+      }
+      :root[data-theme='light'] {
+        color-scheme: light;
+        --bg: #ede4cf;
+        --surface: #e0d5ba;
+        --line-strong: #7a725d;
+        --fg: #11141b;
+        --muted: #46594e;
+        --accent: #84483a;
+        --on-accent: #f7f1e1;
+      }
+      html[lang='pt'] [lang='en'],
+      html:not([lang='pt']) [lang='pt'] {
+        display: none;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 2rem 1.5rem;
+        background: var(--bg);
+        color: var(--fg);
+        font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+        line-height: 1.6;
+      }
+      main {
+        width: 100%;
+        max-width: 34rem;
+      }
+      .trail {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin: 0 0 2rem;
+        color: var(--muted);
+        font-family: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+      }
+      .trail > span:not(.q) {
+        flex: none;
+        width: 0.5rem;
+        height: 0.5rem;
+        background: var(--line-strong);
+      }
+      .trail > span.lost {
+        width: 0.75rem;
+        height: 0.75rem;
+        background: var(--accent);
+      }
+      h1 {
+        margin: 0 0 1rem;
+        font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+        font-size: clamp(2.5rem, 9vw, 4rem);
+        font-weight: 500;
+        line-height: 1.1;
+      }
+      p {
+        margin: 0 0 2rem;
+        color: var(--muted);
+        font-size: 1.0625rem;
+      }
+      a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.75rem;
+        padding: 0 1.25rem;
+        background: var(--accent);
+        color: var(--on-accent);
+        font-weight: 600;
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      a:focus-visible {
+        outline: 2px solid var(--fg);
+        outline-offset: 3px;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .lost {
+          animation: blink 1.4s steps(1) infinite;
+        }
+        @keyframes blink {
+          50% {
+            opacity: 0.25;
+          }
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="trail" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span class="lost"></span>
+        <span class="q">?</span>
+      </div>
+      <h1>
+        <span lang="en">You got lost on the map</span>
+        <span lang="pt">Você se perdeu no mapa</span>
+      </h1>
+      <p>
+        <span lang="en">There is nothing at this address, but the rest of the universe is still there.</span>
+        <span lang="pt">Não há nada neste endereço, mas o resto do universo continua no lugar.</span>
+      </p>
+      <a href="/">
+        <span lang="en">Back to the start</span>
+        <span lang="pt">Voltar ao início</span>
+      </a>
+    </main>
+  </body>
+</html>

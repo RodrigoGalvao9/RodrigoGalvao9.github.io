@@ -14,6 +14,10 @@ committed by hand.
 
 You can also run the workflow by hand from the **Actions** tab.
 
+Addresses that do not exist show `public/404.html`, which GitHub Pages serves
+automatically. It is a single self-contained file (it can be served at any depth, so
+it loads nothing else), with the site's colors and both languages.
+
 ## Workflows
 
 | Workflow            | Runs on                         | Does                                                  |
