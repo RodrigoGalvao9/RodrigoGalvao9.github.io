@@ -214,3 +214,33 @@
   69.231% { opacity: 1; }
   73.077% { opacity: 0; }
 }
+
+/* The satellite circles the planet once every 12 s in 16 whole-pixel steps. While
+   it is on the far side it is hidden, so the planet passes in front of it. Without
+   motion it rests at the right of the ring. */
+.w-layer-satellite { transform: translate(27px, 4px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .w-layer-satellite {
+    animation: w-orbit 12s steps(1, end) infinite;
+  }
+}
+
+@keyframes w-orbit {
+  0.000% { transform: translate(27px, 4px); opacity: 1; }
+  6.250% { transform: translate(25px, 6px); opacity: 1; }
+  12.500% { transform: translate(19px, 8px); opacity: 1; }
+  18.750% { transform: translate(10px, 8px); opacity: 1; }
+  25.000% { transform: translate(0px, 6px); opacity: 1; }
+  31.250% { transform: translate(-10px, 4px); opacity: 1; }
+  37.500% { transform: translate(-19px, 2px); opacity: 1; }
+  43.750% { transform: translate(-25px, -2px); opacity: 1; }
+  50.000% { transform: translate(-27px, -4px); opacity: 1; }
+  56.250% { transform: translate(-25px, -6px); opacity: 1; }
+  62.500% { transform: translate(-19px, -8px); opacity: 1; }
+  68.750% { transform: translate(-10px, -8px); opacity: 0; }
+  75.000% { transform: translate(0px, -6px); opacity: 0; }
+  81.250% { transform: translate(10px, -4px); opacity: 0; }
+  87.500% { transform: translate(19px, -2px); opacity: 1; }
+  93.750% { transform: translate(25px, 2px); opacity: 1; }
+}

@@ -133,6 +133,11 @@ function paintFruitTree(c: Canvas): void {
 }
 
 /** Top-left corner of each 2 × 2 fruit hanging on the tree. */
+function paintSatellite(c: Canvas): void {
+  // Drawn where the orbit starts; the animation moves it around the planet.
+  c.rect(PLANET.x - 1, PLANET.y - 1, 2, 2, 'hot')
+}
+
 export const TREE_FRUIT: readonly (readonly [number, number])[] = [
   [71, 54],
   [76, 57],
@@ -331,5 +336,6 @@ export function buildScene(): SceneLayer[] {
     layer('smoke', paintSmoke),
     layer('flame', paintFlame),
     layer('led', paintLed),
+    layer('satellite', paintSatellite),
   ]
 }

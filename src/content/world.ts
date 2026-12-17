@@ -18,6 +18,17 @@ export const world: World = {
     count: { en: 'fruit: {n}', pt: 'frutas: {n}' },
     again: { en: 'again!', pt: 'de novo!' },
   },
+  planet: {
+    label: { en: 'Launch a satellite', pt: 'Lançar um satélite' },
+    at: { x: 47.9, y: 28.1 },
+    bubbleAt: { x: 48, y: 6 },
+    // Gravity falls with the square of the distance.
+    facts: [
+      { en: '2× the distance: 1/4 of the gravity', pt: 'O dobro da distância: 1/4 da gravidade' },
+      { en: '3× the distance: 1/9 of the gravity', pt: 'O triplo da distância: 1/9 da gravidade' },
+      { en: '4× the distance: 1/16 of the gravity', pt: 'O quádruplo da distância: 1/16 da gravidade' },
+    ],
+  },
   cat: {
     label: { en: 'Pet the cat', pt: 'Fazer carinho no gato' },
     at: { x: 56.25, y: 70.8 },

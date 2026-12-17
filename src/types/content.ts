@@ -149,6 +149,15 @@ export interface World {
     /** Said when the tree is bare and grows its fruit back. */
     again: Localized<string>
   }
+  planet: {
+    label: Localized<string>
+    /** Where the planet is, in percent of the scene box. */
+    at: { x: number; y: number }
+    /** Where the speech bubble sits: the sky above it. */
+    bubbleAt: { x: number; y: number }
+    /** One true line per press, repeating; the satellite appears on the first. */
+    facts: readonly Localized<string>[]
+  }
   cat: {
     /** Names the button, so it says what pressing it does. */
     label: Localized<string>
