@@ -43,6 +43,21 @@ Add an entry to `projects` in `src/content/projects.ts`.
 The "Screenshot coming soon" frame disappears on its own. Describe what the image
 shows in `alt`, in both languages.
 
+## Add or update the résumé
+
+Drop the files in `src/assets/resume/` with these names; the site finds them at
+build time and nothing else needs editing:
+
+- `resume.en.pdf`: shown when the site is in English.
+- `resume.pt.pdf`: shown when the site is in Portuguese.
+
+`.docx` works too (`resume.en.docx`); a PDF wins if both exist. If only one language
+has a file, the other language's visitors get it with a note saying so. With no
+files the whole block stays hidden. Downloads are named
+`Rodrigo_Galvao_Resume_EN` and `Rodrigo_Galvao_Curriculo_PT` (change them in
+`src/content/resume.ts`). The repository is public, so publish a version without
+private details such as a home address.
+
 ## Change the contact e-mail or links
 
 Edit `links` in `src/content/profile.ts`. The Contact section and the links in the hero

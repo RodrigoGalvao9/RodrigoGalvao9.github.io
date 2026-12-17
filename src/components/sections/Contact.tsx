@@ -1,5 +1,6 @@
 import { profile } from '../../content/profile'
 import { useLang } from '../../i18n/useLang'
+import { ResumeDownload } from '../contact/ResumeDownload'
 import { Button } from '../ui/Button'
 import { Section } from '../layout/Section'
 
@@ -31,6 +32,8 @@ export function Contact() {
           </li>
         </ul>
       </div>
+
+      <ResumeDownload />
     </Section>
   )
 }

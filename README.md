@@ -43,7 +43,9 @@ Then open the address Vite prints (usually <http://localhost:5173>).
 docs/               Guides: content, design decisions, deployment
 public/             Files served as they are: icons, share image, robots.txt, sitemap
 src/
+  assets/resume/    Résumé files (resume.en.pdf, resume.pt.pdf) picked up at build time
   components/
+    contact/        Résumé download block
     layout/         Header, navigation, skip link, section wrapper
     sections/       Hero, About, Stack, Projects, Experience, Contact
     projects/       Pieces of the projects section
