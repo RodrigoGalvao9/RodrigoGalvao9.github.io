@@ -18,6 +18,25 @@ export const world: World = {
     count: { en: 'fruit: {n}', pt: 'frutas: {n}' },
     again: { en: 'again!', pt: 'de novo!' },
   },
+  shelf: {
+    label: { en: 'Read a book title', pt: 'Ler o título de um livro' },
+    at: { x: 26.3, y: 69.3 },
+    bubbleAt: { x: 27, y: 17 },
+    // Books the author is fond of. Titles only, nothing quoted from them.
+    titles: [
+      { en: 'Fahrenheit 451', pt: 'Fahrenheit 451' },
+      { en: 'The Book Thief', pt: 'A Menina que Roubava Livros' },
+      { en: 'Twilight of the Idols', pt: 'Crepúsculo dos Ídolos' },
+      { en: 'The Antichrist', pt: 'O Anticristo' },
+      { en: 'The Gay Science', pt: 'A Gaia Ciência' },
+      { en: 'The World as Will and Representation', pt: 'O Mundo como Vontade e Representação' },
+      { en: 'The Little Prince', pt: 'O Pequeno Príncipe' },
+      { en: 'White Nights', pt: 'Noites Brancas' },
+      { en: 'Crime and Punishment', pt: 'Crime e Castigo' },
+      { en: 'Notes from Underground', pt: 'Memórias do Subsolo' },
+      { en: 'Don Quixote', pt: 'Dom Quixote' },
+    ],
+  },
   planet: {
     label: { en: 'Launch a satellite', pt: 'Lançar um satélite' },
     at: { x: 47.9, y: 28.1 },

@@ -5,6 +5,7 @@ import { useLang } from '../../i18n/useLang'
 import type { Localized, WorldRegionId } from '../../types/content'
 import { TREE_FRUIT, buildScene } from './scene'
 import { useCat } from './useCat'
+import { useCycle } from './useCycle'
 import { usePlanet } from './usePlanet'
 import { useBubble } from './useBubble'
 import { useTree } from './useTree'
@@ -13,13 +14,22 @@ import { HEIGHT, WIDTH } from './pixels'
 // Painted once at load; the scene never changes between renders.
 const layers = buildScene()
 
-function Bubble({ at, said }: { at: { x: number; y: number }; said: Localized<string> | null }) {
+function Bubble({
+  at,
+  said,
+  wrap = false,
+}: {
+  at: { x: number; y: number }
+  said: Localized<string> | null
+  /** Lets a long line break into two instead of running past the edge. */
+  wrap?: boolean
+}) {
   const { t } = useLang()
   return (
     <span
       role="status"
       style={{ left: `${at.x}%`, top: `${at.y}%` }}
-      className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-sm bg-bg/85 px-1.5 py-0.5 font-mono text-[0.6875rem] text-fg empty:hidden md:text-caption"
+      className={`pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-sm bg-bg/85 px-1.5 py-0.5 font-mono text-[0.6875rem] text-fg empty:hidden md:text-caption ${wrap ? 'max-w-[52%] text-center' : 'whitespace-nowrap'}`}
     >
       {said ? t(said) : null}
     </span>
@@ -34,6 +44,7 @@ export function WorldScene() {
   const cat = useCat()
   const tree = useTree()
   const planet = usePlanet()
+  const shelf = useCycle(world.shelf.titles)
   const board = useBubble()
   const current = world.regions.find((region) => region.id === selected)
 
@@ -112,6 +123,16 @@ export function WorldScene() {
             </button>
           )
         })}
+
+        <button
+          type="button"
+          onClick={shelf.next}
+          style={{ left: `${world.shelf.at.x}%`, top: `${world.shelf.at.y}%` }}
+          className="absolute h-[max(2.75rem,8.3%)] w-[max(2.75rem,4.7%)] -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-md outline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+        >
+          <span className="sr-only">{t(world.shelf.label)}</span>
+        </button>
+        <Bubble at={world.shelf.bubbleAt} said={shelf.said} wrap />
 
         <button
           type="button"

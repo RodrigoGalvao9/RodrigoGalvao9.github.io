@@ -220,3 +220,39 @@ describe('the planet', () => {
     })
   })
 })
+
+describe('the bookshelf', () => {
+  it('names one book per press, in order, and starts over after the last', async () => {
+    mockBrowserLanguages(['en-US'])
+    const user = userEvent.setup()
+    renderWithProviders(<WorldScene />)
+    const shelf = screen.getByRole('button', { name: 'Read a book title' })
+    for (const title of world.shelf.titles) {
+      await user.click(shelf)
+      expect(said()).toEqual([title.en])
+    }
+    await user.click(shelf)
+    expect(said()).toEqual([world.shelf.titles[0]?.en])
+  })
+
+  it('speaks Portuguese and works with the keyboard', async () => {
+    mockBrowserLanguages(['pt-BR'])
+    const user = userEvent.setup()
+    renderWithProviders(<WorldScene />)
+    screen.getByRole('button', { name: 'Ler o título de um livro' }).focus()
+    await user.keyboard('{Enter}')
+    expect(said()).toEqual(['Fahrenheit 451'])
+    await user.keyboard('{Enter}')
+    expect(said()).toEqual(['A Menina que Roubava Livros'])
+  })
+
+  it('has only titles: short, one line each, with no repeats', () => {
+    const titles = world.shelf.titles.map((title) => title.en)
+    expect(new Set(titles).size).toBe(titles.length)
+    for (const { en, pt } of world.shelf.titles) {
+      expect(en.length).toBeLessThanOrEqual(40)
+      expect(pt.length).toBeLessThanOrEqual(40)
+      expect(`${en}${pt}`).not.toMatch(/[\n"“”]/)
+    }
+  })
+})
