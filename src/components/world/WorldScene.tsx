@@ -5,6 +5,7 @@ import { useLang } from '../../i18n/useLang'
 import type { Localized, WorldRegionId } from '../../types/content'
 import { TREE_FRUIT, buildScene } from './scene'
 import { useCat } from './useCat'
+import { usePlanet } from './usePlanet'
 import { useBubble } from './useBubble'
 import { useTree } from './useTree'
 import { HEIGHT, WIDTH } from './pixels'
@@ -32,6 +33,7 @@ export function WorldScene() {
   useParallax(stage)
   const cat = useCat()
   const tree = useTree()
+  const planet = usePlanet()
   const board = useBubble()
   const current = world.regions.find((region) => region.id === selected)
 
@@ -51,6 +53,7 @@ export function WorldScene() {
         >
           {layers
             .filter((layer) => {
+              if (layer.id === 'satellite') return planet.orbiting
               if (layer.id.startsWith('cat-')) return layer.id === `cat-${cat.pose}`
               if (layer.id.startsWith('fruit-')) {
                 const index = Number(layer.id.slice('fruit-'.length))
@@ -109,6 +112,16 @@ export function WorldScene() {
             </button>
           )
         })}
+
+        <button
+          type="button"
+          onClick={planet.launch}
+          style={{ left: `${world.planet.at.x}%`, top: `${world.planet.at.y}%` }}
+          className="absolute h-[max(2.75rem,22%)] w-[max(2.75rem,11.5%)] -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-md outline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+        >
+          <span className="sr-only">{t(world.planet.label)}</span>
+        </button>
+        <Bubble at={world.planet.bubbleAt} said={planet.said} />
 
         <button
           type="button"

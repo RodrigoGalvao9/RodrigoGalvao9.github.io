@@ -76,3 +76,35 @@ describe('the Morse LED', () => {
     expect(26 * 0.35).toBeCloseTo(9.1)
   })
 })
+
+describe('the satellite orbit', () => {
+  const block = /@keyframes w-orbit \{([^}]*(?:\}[^}]*)*?)\n\}/.exec(css)?.[1] ?? ''
+  const stops = [...block.matchAll(/([\d.]+)% \{ transform: translate\((-?\d+)px, (-?\d+)px\); opacity: (\d); \}/g)].map(
+    (match) => ({ at: Number(match[1]), dx: Number(match[2]), dy: Number(match[3]), shown: match[4] === '1' }),
+  )
+
+  it('goes once around in evenly spaced steps', () => {
+    expect(stops).toHaveLength(16)
+    stops.forEach((stop, i) => expect(stop.at).toBeCloseTo((i * 100) / 16, 2))
+    expect(css).toMatch(/animation: w-orbit 12s steps\(1, end\) infinite/)
+  })
+
+  it('stays on one ellipse around the planet, outside the ring', () => {
+    for (const { dx, dy } of stops) {
+      const tilted = dy - dx * 0.16
+      expect((dx / 27) ** 2 + (tilted / 6.5) ** 2).toBeCloseTo(1, 0)
+    }
+    expect(Math.max(...stops.map((s) => Math.abs(s.dx)))).toBeGreaterThan(22)
+  })
+
+  it('hides the satellite exactly while it is behind the planet', () => {
+    for (const { dx, dy, shown } of stops) {
+      const behind = dy - dx * 0.16 < 0 && Math.abs(dx) <= 13
+      expect(shown, `dx ${dx}, dy ${dy}`).toBe(!behind)
+    }
+  })
+
+  it('rests at the right of the ring when motion is reduced', () => {
+    expect(css).toMatch(/\.w-layer-satellite \{ transform: translate\(27px, 4px\); \}/)
+  })
+})

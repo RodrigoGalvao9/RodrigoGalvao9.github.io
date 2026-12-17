@@ -179,3 +179,44 @@ describe('the circuit board', () => {
     expect(said()).toEqual(['.-. --. = RG'])
   })
 })
+
+describe('the planet', () => {
+  const satellite = () => document.querySelector('.w-layer-satellite')
+
+  it('has no satellite until pressed, then launches one and says each line in turn', async () => {
+    mockBrowserLanguages(['en-US'])
+    const user = userEvent.setup()
+    renderWithProviders(<WorldScene />)
+    expect(satellite()).toBeNull()
+    const launch = screen.getByRole('button', { name: 'Launch a satellite' })
+    await user.click(launch)
+    expect(satellite()).not.toBeNull()
+    expect(said()).toEqual(['2× the distance: 1/4 of the gravity'])
+    await user.click(launch)
+    expect(said()).toEqual(['3× the distance: 1/9 of the gravity'])
+    await user.click(launch)
+    expect(said()).toEqual(['4× the distance: 1/16 of the gravity'])
+    await user.click(launch)
+    expect(said()).toEqual(['2× the distance: 1/4 of the gravity'])
+    expect(document.querySelectorAll('.w-layer-satellite')).toHaveLength(1)
+  })
+
+  it('is named in Portuguese and works with the keyboard', async () => {
+    mockBrowserLanguages(['pt-BR'])
+    const user = userEvent.setup()
+    renderWithProviders(<WorldScene />)
+    screen.getByRole('button', { name: 'Lançar um satélite' }).focus()
+    await user.keyboard('{Enter}')
+    expect(said()).toEqual(['O dobro da distância: 1/4 da gravidade'])
+    expect(satellite()).not.toBeNull()
+  })
+
+  it('tells the inverse-square law truthfully', () => {
+    const ratios = [4, 9, 16]
+    world.planet.facts.forEach((fact, index) => {
+      expect(fact.en).toContain(`1/${ratios[index]}`)
+      expect(fact.pt).toContain(`1/${ratios[index]}`)
+      expect(fact.en).toContain(`${index + 2}×`)
+    })
+  })
+})
